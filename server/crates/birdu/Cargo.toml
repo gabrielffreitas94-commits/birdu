@@ -7,3 +7,4 @@ description = "Pure Rust deterministic terraforming simulation core"
 
 [dependencies]
 flate2 = "1"
+serde = { version = "1", features = ["derive"] }
