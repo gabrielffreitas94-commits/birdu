@@ -1,14 +1,21 @@
 //! Pure Rust deterministic simulation core for Birdu.
 
+pub mod actions;
 pub mod codec;
 pub mod coords;
 pub mod grid;
+pub mod movement;
 pub mod skills;
 pub mod terrain_gen;
 
+pub use actions::{
+    execute_action_completion, select_flatten_corner, validate_action_start, ActionError,
+    ActionKind, ActionOutcome, ActionTarget, PendingAction, PlayerActionState,
+};
 pub use codec::{decode_chunk_gzip, encode_chunk_gzip, ChunkPayload, CodecError};
 pub use coords::{ChunkCoord, SurfaceType, TileCoord, VertexCoord};
 pub use grid::{affected_chunks_for_vertex, GridError, WorldGrid};
+pub use movement::{resync_ground_y, validate_movement, MoveRejection, MoveResult, MovementState};
 pub use skills::{compute_skill_gain, BalanceConfig, DirtInventory, Shovel, SkillId, SkillSet};
 pub use terrain_gen::{generate_world, spawn_position};
 

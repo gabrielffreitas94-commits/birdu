@@ -1,7 +1,9 @@
 //! World grid coordinate and surface types.
 
+use serde::{Deserialize, Serialize};
+
 /// Vertex coordinates in the `257 × 257` world heightmap.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct VertexCoord {
     /// Horizontal X index (`0..=256`).
     pub x: u16,
@@ -10,7 +12,7 @@ pub struct VertexCoord {
 }
 
 /// Tile coordinates in the `256 × 256` world tile grid.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct TileCoord {
     /// Horizontal X index (`0..256`).
     pub x: u16,
@@ -19,7 +21,7 @@ pub struct TileCoord {
 }
 
 /// Chunk coordinates in the `8 × 8` world chunk grid.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct ChunkCoord {
     /// Chunk X index (`0..8`).
     pub cx: u8,
@@ -29,7 +31,7 @@ pub struct ChunkCoord {
 
 /// Surface material displayed on a terrain tile.
 #[repr(u8)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum SurfaceType {
     /// Undisturbed vegetated topsoil.
     Grass = 0,
