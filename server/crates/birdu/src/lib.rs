@@ -1,5 +1,15 @@
 //! Pure Rust deterministic simulation core for Birdu.
 
+pub mod codec;
+pub mod coords;
+pub mod grid;
+pub mod terrain_gen;
+
+pub use codec::{decode_chunk_gzip, encode_chunk_gzip, ChunkPayload, CodecError};
+pub use coords::{ChunkCoord, SurfaceType, TileCoord, VertexCoord};
+pub use grid::{affected_chunks_for_vertex, GridError, WorldGrid};
+pub use terrain_gen::{generate_world, spawn_position};
+
 /// Side length of a single terrain tile in meters.
 pub const TILE_SIZE_M: f32 = 1.0;
 
