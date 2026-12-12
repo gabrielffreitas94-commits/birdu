@@ -1,0 +1,12 @@
+.superpowers/
+docs/superpowers/
+target/
+server/target/
+client/node_modules/
+client/dist/
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
