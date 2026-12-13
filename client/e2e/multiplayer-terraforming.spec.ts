@@ -543,23 +543,30 @@ test('two-client multiplayer terraforming, cancellation, validation, and SQLite 
     expect(secondDigDone).toBe(true);
 
     // If digTile happened to become flat after that dig, dig one more time so Flatten has work
-    const deltasBeforeFlatten = bobWs.cornerDeltas.length;
     await waitForStaminaAtLeast(alicePage, 13);
+    const preFlatLogCount = (await getState(alicePage)).feedbackLog.length;
+    let deltasBeforeFlatten = bobWs.cornerDeltas.length;
     await alicePage.click('#btn-action-flatten');
     await alicePage.waitForTimeout(150);
     const maybeFlatState = await getState(alicePage);
     if (
       maybeFlatState.activeAction === null &&
-      maybeFlatState.feedbackLog.some((line) => /already flat/i.test(line))
+      maybeFlatState.feedbackLog
+        .slice(preFlatLogCount)
+        .some((line) => /already flat/i.test(line))
     ) {
+      let fallbackDigDone = false;
       for (let attempt = 0; attempt < 6; attempt += 1) {
         await waitForStaminaAtLeast(alicePage, 14);
         const beforeCount = bobWs.cornerDeltas.length;
         await triggerActionAndWaitResult(alicePage, '#btn-action-dig', 'Dig');
         if (bobWs.cornerDeltas.length > beforeCount) {
+          fallbackDigDone = true;
           break;
         }
       }
+      expect(fallbackDigDone).toBe(true);
+      deltasBeforeFlatten = bobWs.cornerDeltas.length;
     }
 
     // Complete Flatten and verify Bob receives the CornerDelta and mirrors the height
