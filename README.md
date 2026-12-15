@@ -17,6 +17,8 @@ A multiplayer terraforming sandbox proof-of-concept with an authoritative Rust s
 
 ## Building and Running Locally
 
+> For a full step-by-step startup, playtesting, and troubleshooting walkthrough, see [HOW_TO_RUN.md](HOW_TO_RUN.md).
+
 1. Install client dependencies and build the production frontend bundle (`client/dist/`):
 
 ```sh
